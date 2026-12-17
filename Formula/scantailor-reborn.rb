@@ -1,8 +1,8 @@
 class ScantailorReborn < Formula
   desc "Clean up scanned books into uniform, searchable black-and-white PDFs"
   homepage "https://github.com/AthanasiusOfAlex/ScanTailorReborn"
-  url "https://github.com/AthanasiusOfAlex/ScanTailorReborn/archive/refs/tags/v1.1.2.tar.gz"
-  sha256 "ff8bc9f817fea15a1218404db58c8477255f760869dd036a56bbbf3c43a57abf"
+  url "https://github.com/AthanasiusOfAlex/ScanTailorReborn/archive/refs/tags/v1.1.3.tar.gz"
+  sha256 "d01e61090c362ba4945404161f94cde64c54426fb450236d4dae6564ddde9c2a"
   license "MIT"
 
   depends_on xcode: ["16.0", :build]
