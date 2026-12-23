@@ -1,8 +1,8 @@
 class ScantailorReborn < Formula
   desc "Clean up scanned books into uniform, searchable black-and-white PDFs"
   homepage "https://github.com/AthanasiusOfAlex/ScanTailorReborn"
-  url "https://github.com/AthanasiusOfAlex/ScanTailorReborn/archive/refs/tags/v1.1.3.tar.gz"
-  sha256 "d01e61090c362ba4945404161f94cde64c54426fb450236d4dae6564ddde9c2a"
+  url "https://github.com/AthanasiusOfAlex/ScanTailorReborn/archive/refs/tags/v1.1.4.tar.gz"
+  sha256 "f21836ff83bddb16d54e9de930d364a7f9e4f7069a94dd16bba119adea97eb28"
   license "MIT"
 
   depends_on xcode: ["16.0", :build]
@@ -10,7 +10,7 @@ class ScantailorReborn < Formula
   depends_on "tesseract"
 
   def install
-    system "swift", "build", "--disable-sandbox", "-c", "release"
+    system "swift", "build", "--disable-sandbox", "-c", "release", "--build-system", "native"
     bin.install ".build/release/scantailor-reborn-cli"
   end
 
