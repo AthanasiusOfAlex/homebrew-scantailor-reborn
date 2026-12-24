@@ -1,8 +1,8 @@
 class ScantailorReborn < Formula
   desc "Clean up scanned books into uniform, searchable black-and-white PDFs"
   homepage "https://github.com/AthanasiusOfAlex/ScanTailorReborn"
-  url "https://github.com/AthanasiusOfAlex/ScanTailorReborn/archive/refs/tags/v1.1.4.tar.gz"
-  sha256 "f21836ff83bddb16d54e9de930d364a7f9e4f7069a94dd16bba119adea97eb28"
+  url "https://github.com/AthanasiusOfAlex/ScanTailorReborn/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "106d8a575cb40ac15a794a58e5658053e8cc1e252b4fd3d68d5ea245ff52330b"
   license "MIT"
 
   depends_on xcode: ["16.0", :build]
@@ -10,7 +10,10 @@ class ScantailorReborn < Formula
   depends_on "tesseract"
 
   def install
-    system "swift", "build", "--disable-sandbox", "-c", "release", "--build-system", "native"
+    # Swift 6.4's build system runs the C compiler with an empty environment, in which
+    # Homebrew's `clang` shim refuses to start. Without CC, SwiftPM uses the toolchain's clang.
+    ENV.delete("CC")
+    system "swift", "build", "--disable-sandbox", "-c", "release"
     bin.install ".build/release/scantailor-reborn-cli"
   end
 
